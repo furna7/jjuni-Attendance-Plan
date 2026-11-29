@@ -297,7 +297,7 @@ h1{font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;font-weight:700}
 h1 .ttl{color:light-dark(#000,#fff)}h1{letter-spacing:-.03em}
 .hd .t .team{margin-left:auto;justify-content:flex-end}
 .acc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media(max-width:820px){.acc3{grid-template-columns:minmax(0,1fr)}}
-</style>
+.mcnt{display:none}@media(max-width:700px){.band{padding:10px 10px}.hd .t{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom-width:2px}h1{font-size:21px;white-space:nowrap}.team{flex-wrap:nowrap;white-space:nowrap;gap:6px}#teamName{font-size:17px}#teamSub,#editTeam,#now{display:none!important}.hd .ctl{flex-wrap:nowrap;gap:6px;padding:8px 0;border-bottom-width:2px}.nav{flex-wrap:nowrap;gap:3px;flex:none}.nav .btn{min-height:34px;padding:0 9px;font-size:12px}.plabel{font-size:14px!important;min-width:0!important;padding:0 2px;white-space:nowrap}.tools{flex-wrap:nowrap;gap:4px;margin-left:auto}.tools .btn{min-height:34px;width:34px;padding:0;justify-content:center;gap:0}.tools .btn .bl{display:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center}.tabs::-webkit-scrollbar{display:none}.tab{min-height:36px;padding:0 5px;font-size:12px;letter-spacing:-.03em;white-space:nowrap;flex:none;gap:0;border-bottom-width:3px}.tab::before{display:none}#sync{display:none}#role{font-size:11px;padding:2px 5px;margin-left:auto!important;flex:none}.nhuser{font-size:0!important;flex:none;margin-left:4px}.nhuser button{font-size:11px!important;padding:1px 5px!important}.strip{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.blk{padding-top:7px}#today>h2,#warn>h2{font-size:14px;margin:0;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}#today>h2 .tot{font-size:12px;padding:1px 7px}#today>h2::after,#warn>h2::after{content:"▾";margin-left:auto;font-size:13px;color:var(--mute)}#today.mopen>h2::after,#warn.mopen>h2::after{content:"▴"}#today:not(.mopen)>:not(h2),#warn:not(.mopen)>:not(h2){display:none!important}#today.mopen>h2,#warn.mopen>h2{margin-bottom:8px}.warn{padding:7px 10px}.mcnt{display:inline;font-size:12px;font-weight:700}.cbar{gap:6px;padding:6px 0;margin-bottom:8px}.calnote{display:none!important}.cbar .vsw{flex-wrap:nowrap;align-items:center;padding:6px 0 0;gap:6px}.cbar .vsw .lbl{line-height:32px;font-size:12px}.vb{min-height:32px;padding:0 10px;font-size:13px}.vb svg{width:17px;height:17px}.pal{align-items:center!important;gap:6px}.pal .lblcol{width:auto!important;flex-direction:row;align-items:center;gap:4px}.pal .lblcol .lbl{line-height:32px!important;font-size:12px}.pal .lblcol .selinfo{display:none}.pal .cwrap{min-width:0;overflow-x:auto;scrollbar-width:none}.pal .codes{display:flex!important;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;scrollbar-width:none}.pal .codes::-webkit-scrollbar,.pal .cwrap::-webkit-scrollbar{display:none}.pal .codes .code{flex:none;min-height:32px;min-width:0;padding:0 8px!important;font-size:11.5px}.code i{min-width:20px;height:20px;font-size:10px}.g{font-size:11px}.g th,.g td{height:28px;padding:0 2px}.g td.cell{min-width:38px;font-size:10px;padding:0 1px}.g.wk td.cell{min-width:46px;font-size:10.5px}.g .dh{min-width:38px}.g.wk .dh{min-width:46px}.g .dh .n{font-size:11px}.g .dh .w{font-size:9.5px}.g .dh .hn{display:none}.g .w-no{min-width:22px;font-size:10px}.g .w-nm{min-width:48px;font-size:11px}.g .w-tm{min-width:60px;font-size:10px}.g td.cell .sub{font-size:8px}.g td.cell .cp{display:none}.g td.cell{min-width:30px}.g .dh{min-width:30px}.g .bal{min-width:30px;font-size:10.5px}.g .memo{min-width:70px;font-size:10px}.legend{gap:4px 10px;font-size:11px}.legend i{min-width:18px;height:16px;font-size:9px}#v-grid>.note{display:none}.cd{min-height:64px;padding:3px}.cd .ch b{font-size:14px}.cd .cn{font-size:9.5px;line-height:1.3}.cw div{padding:5px 0;font-size:11px}}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -463,7 +463,7 @@ function compute(ds){
 
 /* ---------- 표 HTML ---------- */
 function cellText(v,c){if(!v)return '';if(!c)return v.c;let s=c.s||c.k;if(c.cat==='half'&&v.h)s+=v.h==='PM'?'(오후)':'(오전)';if(c.cat==='quarter'&&v.t){const h=+v.t.slice(0,2);s+=`${pad(h)}~${pad(h+2)}`}return s}
-function cellInner(v,c){return esc(cellText(v,c))}
+function cellInner(v,c){const s=cellText(v,c),m=s.match(/^(.+?)(\([^()]\))$/);return m?esc(m[1])+'<span class="cp">'+esc(m[2])+'</span>':esc(s)}
 function tipOf(m,iso,v,c){
   let t=`${m.name} ${md(iso)}`;if(!v)return t;t+=` · ${c?c.name:v.c}`;
   if(v.h)t+=v.h==='AM'?' · 오전':' · 오후';if(v.t){t+=` · ${v.t}~${pad(+v.t.slice(0,2)+2)}:00`}
@@ -565,7 +565,7 @@ function renderToday(){
 function renderWarn(R){
   const el=$('#warn'),r=rules();el.classList.toggle('has',R.warns.length>0);
   const basis=[r.wd.on?`평일 오전 ${r.wd.min}명`:'',r.we.on?`주말·공휴일 오전 ${r.we.min}명`:''].filter(Boolean).join(' · ')||'오전 인원 점검 꺼짐';
-  el.innerHTML=`<h2>근태 확인사항</h2>`+(R.warns.length?`<ul>${R.warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:`<p class="none">없음</p><p class="ok">기준: ${esc(basis)} 이상, 7일 연속 근무, 5일 연속 휴무</p>`);
+  el.innerHTML=`<h2>근태 확인사항<span class="mcnt" style="color:var(--redt)">${R.warns.length?R.warns.length+'건':'없음'}</span></h2>`+(R.warns.length?`<ul>${R.warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:`<p class="none">없음</p><p class="ok">기준: ${esc(basis)} 이상, 7일 연속 근무, 5일 연속 휴무</p>`);
   el.insertAdjacentHTML('beforeend',logHTML());
 }
 const shortName=c=>({A:'오전',B:'오후',C:'야간','●':'대체휴일','▲':'인정','◆':'심신','■':'연차','○':'특별','◎':'대체휴무'})[c.k]||c.k;
@@ -614,7 +614,7 @@ window.addEventListener('pointerup',e=>{
 gwEl.addEventListener('click',e=>{const dd=e.target.closest('[data-day]');if(dd){openDay(dd.dataset.day);return}const b=e.target.closest('[data-bal]');if(b&&S.admin&&!S.ro)openBal(b.dataset.bal)});
 document.addEventListener('click',e=>{
   const t=e.target;
-  if(t.id==='clrsel'){e.preventDefault();S.sel.clear();paintSel()}
+  if(innerWidth<=700){const mh=t.closest&&t.closest('#today>h2,#warn>h2');if(mh&&!t.closest('button')){mh.parentElement.classList.toggle('mopen');return}}if(t.id==='clrsel'){e.preventDefault();S.sel.clear();paintSel()}
   if(t.id==='goNow')goNow();
   const tb=t.closest&&t.closest('button'),tid=tb?tb.id:'';
   if(tid==='xlsx')exportXlsx();
