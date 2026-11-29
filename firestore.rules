@@ -1,0 +1,29 @@
+rules_version = '2';
+// NH Attendance Plan — Firestore 보안 규칙
+// Firebase 콘솔 → Firestore Database → 규칙 탭에 이 내용을 그대로 붙여 넣고 [게시]를 누르세요.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function em() { return request.auth.token.email.lower(); }
+    function accPath() { return /databases/$(database)/documents/access/list; }
+    function hasAcc() { return exists(accPath()); }
+    function acc() { return get(accPath()).data; }
+    function isOwner()  { return signedIn() && hasAcc() && acc().owner == em(); }
+    function isAdmin()  { return isOwner() || (signedIn() && hasAcc() && em() in acc().admins); }
+    function isMember() { return isAdmin() || (signedIn() && hasAcc() && em() in acc().members); }
+    function isReader() { return isMember() || (signedIn() && hasAcc() && em() in acc().viewers); }
+
+    // 접근 권한 목록: 처음 로그인한 사람이 소유자로 등록, 이후 관리자만 수정(소유자 변경 불가)
+    match /access/list {
+      allow read: if isReader() || (signedIn() && !hasAcc());
+      allow create: if signedIn() && !hasAcc() && request.resource.data.owner == em();
+      allow update: if isAdmin() && request.resource.data.owner == resource.data.owner;
+      allow delete: if false;
+    }
+    match /members/{id} { allow read: if isReader(); allow write: if isAdmin(); }   // 팀원 목록
+    match /config/{id}  { allow read: if isReader(); allow write: if isAdmin(); }   // 근무코드·기준
+    match /sched/{id}   { allow read: if isReader(); allow write: if isMember(); }  // 근태
+    match /logs/{id}    { allow read: if isReader(); allow write: if isMember(); }  // 편집 기록
+    match /users/{uid}  { allow read: if isReader(); allow write: if signedIn() && request.auth.uid == uid; }
+  }
+}
