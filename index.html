@@ -931,7 +931,7 @@ $('#ximpf').addEventListener('change',async e=>{
     modal(`<h3>엑셀 불러오기</h3><p class="ok">${esc(f.name)} · 근태표 ${blocks.length}개를 찾았습니다. 넣을 기간을 고르세요.</p>
       <table class="bt"><thead><tr><th></th><th>시트</th><th>기간</th><th>인원</th><th>칸</th><th>확인</th></tr></thead><tbody>
       ${blocks.map((k,i)=>`<tr><td><input type="checkbox" class="impck" data-i="${i}" ${k.def?'checked':''} aria-label="${esc(k.label)} 선택"></td><td>${esc(k.sheet)}</td><td>${esc(k.label)}</td><td>${k.rows.filter(x=>x.m).length}명${k.unN.length?` (+${k.unN.length})`:''}</td><td>${k.cnt}</td><td style="text-align:left;font-size:12px">${k.unN.length?`<div>미등록 이름 ${k.unN.length}: ${esc(k.unN.slice(0,4).join(', '))}${k.unN.length>4?' 외':''}</div>`:''}${k.unC.length?`<div>알 수 없는 코드: ${esc(k.unC.slice(0,4).join(', '))}${k.unC.length>4?' 외':''}</div>`:''}${!k.unN.length&&!k.unC.length?'이상 없음':''}</td></tr>`).join('')}</tbody></table>
-      ${S.admin&&blocks.some(k=>k.unN.length)?`<label class="chk" style="margin-top:12px"><input type="checkbox" id="impadd"> 미등록 이름을 팀원으로 자동 추가 (직책·관리부문은 엑셀 값 사용)</label>`:''}
+      ${S.admin&&blocks.some(k=>k.unN.length)?`<label class="chk" style="margin-top:12px"><input type="checkbox" id="impadd" checked> 미등록 이름을 팀원으로 자동 추가 (직책·관리부문은 엑셀 값 사용)</label>`:''}
       <label>입력 방식</label><div class="seg"><label><input type="radio" name="impm" value="keep" checked>빈 칸은 기존 값 유지</label><label><input type="radio" name="impm" value="over">엑셀 그대로 덮어쓰기</label></div>
       <p class="ok" style="margin-top:8px">같은 날짜가 겹치는 기간을 여러 개 고르면 아래쪽 기간 값이 덮어씁니다. 미등록 이름과 알 수 없는 코드는 건너뜁니다. 휴가 잔여 부족 점검은 하지 않으니 불러온 뒤 미사용휴가를 확인하세요.</p>
       <div class="acts"><button class="btn" data-x>취소</button><button class="btn pri" id="impok">불러오기</button></div>`,true);
@@ -953,7 +953,7 @@ async function runImport(){
   const by={};let n=0;const who=new Set();
   for(const k of sel)for(const row of k.rows)for(const x of row.cells){
     if(!row.m||x.v===undefined||!active(row.m,x.iso))continue;if(x.v===null&&!over)continue;
-    const ym=x.iso.slice(0,7),key=row.m.id+'|'+ym;(by[key]=by[key]||{})[+x.iso.slice(8)]=x.v||{c:'',h:'',t:'',p:''};if(x.v){n++;who.add(row.m.name)}}
+    const ym=x.iso.slice(0,7),key=row.m.id+'|'+ym;(by[key]=by[key]||{})[+x.iso.slice(8)]=x.v||{c:'',h:'',t:'',p:''};if(x.v){n++;who.add(row.m.name)}}if(!n&&!over){btn.disabled=false;btn.textContent='불러오기';toast('들어간 칸이 0개입니다. 팀원 관리에 없는 이름은 ‘미등록 이름 자동 추가’를 체크해야 들어갑니다.');return}
   try{
     for(const key in by){const[mid,ym]=key.split('|'),ref=S.db.doc(`sched/${ym}_${mid}`);
       let ex=!!docOf(mid,ym);if(!ex){try{ex=(await ref.get()).exists}catch(_){}}
