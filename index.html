@@ -805,7 +805,7 @@ async function renderPrint(withBal){
   const pa=$('#pa'),R=compute(dates());
   pa.style.width='';
   pa.innerHTML=`<div class="pah"><div><div class="pat"><span style="color:#009a44">NH</span> <span style="color:#000">Attendance Plan</span></div><div class="pas"><span style="color:#0067b1;font-size:17px">${esc(team())}</span> ${S.tab==='week'?'주간':'월간'} 근무 계획 · ${esc(periodLabel())}</div><div class="pad">${esc(asOf())}</div></div><table class="sign"><tr><th>담당</th><th>팀장</th><th>부장</th></tr><tr><td></td><td></td><td></td></tr></table></div><div class="gridwrap">${tableHTML(R,true,!withBal)}</div><div class="legend">${codes().map(c=>`<span><i style="background:${esc(c.color)}">${esc(c.s||c.k)}</i>${esc(c.name)}</span>`).join('')}</div>`;
-  pa.querySelectorAll('.opt').forEach(x=>x.classList.remove('opt'));
+  pa.querySelectorAll('.opt').forEach(x=>x.classList.remove('opt'));pa.querySelectorAll('.tdy').forEach(x=>x.classList.remove('tdy'));
   const tbl=pa.querySelector('table.g');pa.style.width=(tbl.scrollWidth+64)+'px';
   await (document.fonts?.ready||Promise.resolve());
   pvCanvas=await html2canvas(pa,{scale:2,backgroundColor:'#ffffff',logging:false});
